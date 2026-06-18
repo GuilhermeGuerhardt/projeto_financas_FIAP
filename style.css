@@ -1,0 +1,90 @@
+/* ─── Fonte ──────────────────────────────────────────────────────────────────── */
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* ─── Scrollbar personalizada ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 9999px;
+}
+
+/* ─── Ícone do logo (gradiente roxo) ─────────────────────────────────────────── */
+.logo-icon {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 14px -4px rgba(99, 102, 241, 0.55);
+}
+
+/* ─── Link de navegação ativo ────────────────────────────────────────────────── */
+.nav-active {
+  background: linear-gradient(135deg, rgba(99,102,241,0.10), rgba(139,92,246,0.07));
+  color: #4f46e5;
+  box-shadow: inset 3px 0 0 0 #6366f1;
+}
+
+/* ─── Botão primário ─────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 20px -4px rgba(99, 102, 241, 0.50);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 6px 28px -4px rgba(99, 102, 241, 0.65);
+  transform: translateY(-1px);
+}
+
+/* ─── Card de saldo total (gradiente) ────────────────────────────────────────── */
+.balance-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 60%, #a855f7 100%);
+  box-shadow: 0 8px 32px -8px rgba(99, 102, 241, 0.55);
+}
+
+/* ─── Orb decorativo no card de saldo ───────────────────────────────────────── */
+.balance-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255,255,255,0.13), transparent 70%);
+  border-radius: 9999px;
+  top: -70px;
+  right: -70px;
+  pointer-events: none;
+}
+.balance-orb-2 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+  border-radius: 9999px;
+  bottom: -30px;
+  left: 20px;
+  pointer-events: none;
+}
+
+/* ─── Fundos dos ícones nos cards de estatísticas ────────────────────────────── */
+.icon-income  { background: rgba(16, 185, 129, 0.10); color: #059669; }
+.icon-expense { background: rgba(239,  68,  68, 0.10); color: #dc2626; }
+
+/* ─── Cores de tendência ─────────────────────────────────────────────────────── */
+.trend-up   { color: #059669; }
+.trend-down { color: #dc2626; }
+
+/* ─── Barras de progresso por categoria ──────────────────────────────────────── */
+.cat-bar-orange { background: linear-gradient(90deg, #fb923c, #f97316); }
+.cat-bar-amber  { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+.cat-bar-slate  { background: linear-gradient(90deg, #94a3b8, #64748b); }
+.cat-bar-sky    { background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
+.cat-bar-violet { background: linear-gradient(90deg, #a78bfa, #8b5cf6); }
+
+/* ─── Hover nas linhas da tabela ─────────────────────────────────────────────── */
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+/* ─── Sombra suave nos cards ─────────────────────────────────────────────────── */
+.card-shadow {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px -4px rgba(99,102,241,0.08);
+}

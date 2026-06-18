@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finanças — Painel</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  "#eef2ff",
+              100: "#e0e7ff",
+              200: "#c7d2fe",
+              300: "#a5b4fc",
+              400: "#818cf8",
+              500: "#6366f1",
+              600: "#4f46e5",
+              700: "#4338ca",
+              800: "#3730a3",
+              900: "#312e81"
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       ESTRUTURA PRINCIPAL: Sidebar + Conteúdo
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="flex min-h-screen">
+
+    <!-- ────────────────────────────────────────────────────────────────────────
+         SIDEBAR — visível apenas em telas md+ (tablet e desktop)
+    ──────────────────────────────────────────────────────────────────────── -->
+    <aside class="hidden md:flex flex-col w-64 lg:w-72 bg-white border-r border-slate-100 fixed top-0 left-0 h-full z-20 card-shadow">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-5 pt-7 pb-6 border-b border-slate-50">
+        <div class="logo-icon flex items-center justify-center w-10 h-10 rounded-2xl shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+            <circle cx="17" cy="15" r="1" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[15px] font-bold text-slate-900 leading-tight">Finanças</div>
+          <div class="text-[11px] text-slate-400 font-medium tracking-wide">Painel financeiro</div>
+        </div>
+      </div>
+
+      <!-- Navegação -->
+      <nav class="flex-1 px-3 pt-5 space-y-0.5">
+
+        <!-- Painel (ativo) -->
+        <a href="#" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Painel
+        </a>
+
+        <!-- Lançamentos -->
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Lançamentos
+        </a>
+
+        <!-- Categorias -->
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          Categorias
+        </a>
+
+        <!-- Contas -->
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+          Contas
+        </a>
+
+        <!-- Relatórios -->
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Relatórios
+        </a>
+      </nav>
+
+      <!-- Usuário -->
+      <div class="px-4 py-5 border-t border-slate-50">
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-brand-100 text-brand-700 text-sm font-bold shrink-0">G</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold text-slate-800 truncate">Guilherme</div>
+            <div class="text-xs text-slate-400">Conta pessoal</div>
+          </div>
+          <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ────────────────────────────────────────────────────────────────────────
+         ÁREA PRINCIPAL
+    ──────────────────────────────────────────────────────────────────────── -->
+    <div class="flex-1 flex flex-col min-w-0 md:ml-64 lg:ml-72">
+
+      <!-- TOP BAR — visível apenas no mobile -->
+      <header class="md:hidden sticky top-0 z-10 flex items-center justify-between bg-white border-b border-slate-100 px-4 py-3 card-shadow">
+        <div class="flex items-center gap-2.5">
+          <div class="logo-icon flex items-center justify-center w-8 h-8 rounded-xl shrink-0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+              <circle cx="17" cy="15" r="1" fill="white"/>
+            </svg>
+          </div>
+          <span class="text-base font-bold text-slate-900">Finanças</span>
+        </div>
+        <div class="flex items-center justify-center w-8 h-8 rounded-xl bg-brand-100 text-brand-700 text-sm font-bold">G</div>
+      </header>
+
+      <!-- NAVEGAÇÃO MOBILE (bottom bar) -->
+      <nav class="md:hidden fixed bottom-0 left-0 right-0 z-10 bg-white border-t border-slate-100 flex items-center justify-around px-2 py-2 card-shadow">
+        <a href="#" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-brand-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Painel</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span class="text-[10px] font-medium">Lançamentos</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span class="text-[10px] font-medium">Relatórios</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="text-[10px] font-medium">Perfil</span>
+        </a>
+      </nav>
+
+      <!-- CONTEÚDO DA PÁGINA -->
+      <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 pb-20 md:pb-8 max-w-screen-xl mx-auto w-full">
+
+        <!-- ── Cabeçalho da página ── -->
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Bom dia, Guilherme 👋</h1>
+            <p class="mt-1 text-sm text-slate-500">Junho de 2026 &middot; Aqui está o resumo das suas finanças</p>
+          </div>
+          <button class="btn-primary flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-semibold whitespace-nowrap self-start sm:self-auto">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Novo lançamento
+          </button>
+        </div>
+
+        <!-- ── Cards de estatísticas ── -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+
+          <!-- Saldo Total -->
+          <div class="balance-card relative rounded-2xl p-5 text-white overflow-hidden">
+            <div class="balance-orb"></div>
+            <div class="balance-orb-2"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-white/80 text-xs font-semibold uppercase tracking-widest">Saldo Total</span>
+                <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-white/20">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                    <circle cx="17" cy="15" r="1" fill="white"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="text-3xl font-extrabold tracking-tight mb-2">R$&nbsp;4.250,00</div>
+              <div class="flex items-center gap-1 text-white/75 text-xs font-medium">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                12% este mês
+              </div>
+            </div>
+          </div>
+
+          <!-- Receitas -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Receitas</span>
+              <div class="icon-income flex items-center justify-center w-9 h-9 rounded-xl">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"/>
+                  <polyline points="5 12 12 5 19 12"/>
+                </svg>
+              </div>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">R$&nbsp;6.500,00</div>
+            <div class="flex items-center gap-1 trend-up text-xs font-medium">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              5% vs mês anterior
+            </div>
+          </div>
+
+          <!-- Despesas -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Despesas</span>
+              <div class="icon-expense flex items-center justify-center w-9 h-9 rounded-xl">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <polyline points="19 12 12 19 5 12"/>
+                </svg>
+              </div>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">R$&nbsp;2.250,00</div>
+            <div class="flex items-center gap-1 trend-down text-xs font-medium">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              3% vs mês anterior
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Grade inferior: Tabela + Categorias ── -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+          <!-- Tabela de transações (ocupa 2/3 no desktop) -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 card-shadow overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-50">
+              <h2 class="text-base font-bold text-slate-900">Últimas transações</h2>
+              <a href="#" class="text-xs font-semibold text-brand-600 hover:text-brand-800 transition-colors">Ver todas &rarr;</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-left bg-slate-50/60">
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider font-sans">Descrição</th>
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider font-sans">Categoria</th>
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider font-sans hidden sm:table-cell">Data</th>
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider font-sans text-right">Valor</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+
+                  <!-- Salário -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                        <span class="font-medium text-slate-800">Salário</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700">Receita</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-400 text-xs hidden sm:table-cell">01/06/2026</td>
+                    <td class="px-5 py-3.5 text-right font-semibold text-emerald-600">+ R$ 6.500,00</td>
+                  </tr>
+
+                  <!-- Aluguel -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                        <span class="font-medium text-slate-800">Aluguel</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-orange-50 text-orange-700">Moradia</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-400 text-xs hidden sm:table-cell">05/06/2026</td>
+                    <td class="px-5 py-3.5 text-right font-semibold text-rose-600">&minus; R$ 1.200,00</td>
+                  </tr>
+
+                  <!-- Supermercado -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                        <span class="font-medium text-slate-800">Supermercado</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700">Alimentação</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-400 text-xs hidden sm:table-cell">10/06/2026</td>
+                    <td class="px-5 py-3.5 text-right font-semibold text-rose-600">&minus; R$ 480,00</td>
+                  </tr>
+
+                  <!-- Academia -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                        <span class="font-medium text-slate-800">Academia</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700">Saúde</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-400 text-xs hidden sm:table-cell">12/06/2026</td>
+                    <td class="px-5 py-3.5 text-right font-semibold text-rose-600">&minus; R$ 120,00</td>
+                  </tr>
+
+                  <!-- Streaming -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                        <span class="font-medium text-slate-800">Streaming</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-50 text-violet-700">Lazer</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-400 text-xs hidden sm:table-cell">15/06/2026</td>
+                    <td class="px-5 py-3.5 text-right font-semibold text-rose-600">&minus; R$ 89,00</td>
+                  </tr>
+
+                  <!-- Transporte -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                        <span class="font-medium text-slate-800">Transporte</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Transporte</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-400 text-xs hidden sm:table-cell">18/06/2026</td>
+                    <td class="px-5 py-3.5 text-right font-semibold text-rose-600">&minus; R$ 361,00</td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Categorias de despesa (ocupa 1/3 no desktop) -->
+          <div class="bg-white rounded-2xl border border-slate-100 card-shadow overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-50">
+              <h2 class="text-base font-bold text-slate-900">Por categoria</h2>
+              <span class="text-xs text-slate-400 font-medium">Jun 2026</span>
+            </div>
+
+            <div class="flex-1 px-5 py-4 space-y-5">
+
+              <!-- Moradia -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0"></span>
+                    <span class="text-sm font-medium text-slate-700">Moradia</span>
+                  </div>
+                  <span class="text-sm font-semibold text-slate-800">R$ 1.200</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                  <div class="cat-bar-orange h-1.5 rounded-full" style="width: 53.3%"></div>
+                </div>
+                <p class="text-right text-xs text-slate-400 mt-1">53,3%</p>
+              </div>
+
+              <!-- Alimentação -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                    <span class="text-sm font-medium text-slate-700">Alimentação</span>
+                  </div>
+                  <span class="text-sm font-semibold text-slate-800">R$ 480</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                  <div class="cat-bar-amber h-1.5 rounded-full" style="width: 21.3%"></div>
+                </div>
+                <p class="text-right text-xs text-slate-400 mt-1">21,3%</p>
+              </div>
+
+              <!-- Transporte -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+                    <span class="text-sm font-medium text-slate-700">Transporte</span>
+                  </div>
+                  <span class="text-sm font-semibold text-slate-800">R$ 361</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                  <div class="cat-bar-slate h-1.5 rounded-full" style="width: 16%"></div>
+                </div>
+                <p class="text-right text-xs text-slate-400 mt-1">16,0%</p>
+              </div>
+
+              <!-- Saúde -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+                    <span class="text-sm font-medium text-slate-700">Saúde</span>
+                  </div>
+                  <span class="text-sm font-semibold text-slate-800">R$ 120</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                  <div class="cat-bar-sky h-1.5 rounded-full" style="width: 5.3%"></div>
+                </div>
+                <p class="text-right text-xs text-slate-400 mt-1">5,3%</p>
+              </div>
+
+              <!-- Lazer -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shrink-0"></span>
+                    <span class="text-sm font-medium text-slate-700">Lazer</span>
+                  </div>
+                  <span class="text-sm font-semibold text-slate-800">R$ 89</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                  <div class="cat-bar-violet h-1.5 rounded-full" style="width: 4%"></div>
+                </div>
+                <p class="text-right text-xs text-slate-400 mt-1">4,0%</p>
+              </div>
+
+            </div>
+
+            <!-- Total de despesas -->
+            <div class="px-5 py-4 border-t border-slate-50 bg-slate-50/60 mt-auto">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-500">Total de despesas</span>
+                <span class="text-sm font-bold text-slate-900">R$ 2.250,00</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /grade inferior -->
+      </main><!-- /conteúdo -->
+    </div><!-- /área principal -->
+  </div><!-- /wrapper -->
+
+</body>
+</html>
